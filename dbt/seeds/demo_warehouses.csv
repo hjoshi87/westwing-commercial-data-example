@@ -1,0 +1,5 @@
+warehouse,country,allocation_status
+de-main,DE,exclusive
+fr-main,FR,exclusive
+eu-shared,,shared
+pending,,unassigned

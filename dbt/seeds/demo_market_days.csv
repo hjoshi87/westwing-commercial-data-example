@@ -1,0 +1,5 @@
+report_date,country,reporting_currency,orders_complete,stock_complete,content_complete
+2026-12-12,DE,EUR,true,true,true
+2026-12-12,FR,EUR,true,true,true
+2026-12-13,DE,EUR,true,true,true
+2026-12-13,FR,EUR,true,true,true

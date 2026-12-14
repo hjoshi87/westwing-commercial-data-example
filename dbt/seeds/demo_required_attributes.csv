@@ -1,0 +1,10 @@
+category,country,attribute_name,valid_from,valid_to
+Sofas,DE,color,2026-12-12,2026-12-14
+Sofas,DE,material,2026-12-12,2026-12-14
+Sofas,FR,color,2026-12-12,2026-12-14
+Sofas,FR,material,2026-12-12,2026-12-14
+Lighting,DE,color,2026-12-12,2026-12-14
+Lighting,DE,images,2026-12-12,2026-12-14
+Lighting,FR,color,2026-12-12,2026-12-14
+Lighting,FR,images,2026-12-12,2026-12-14
+Lighting,FR,title,2026-12-12,2026-12-14

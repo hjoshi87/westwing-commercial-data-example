@@ -1,0 +1,71 @@
+{
+  "source": "synthetic-pim",
+  "scope": "catalogue-global",
+  "snapshot_id": "snapshot-1",
+  "observed_at": "2026-12-12T01:00:00Z",
+  "complete": true,
+  "pagination": {
+    "pages_read": 1,
+    "expected_pages": 1,
+    "next_cursor": null
+  },
+  "expected_count": 4,
+  "products": [
+    {
+      "sku": "S101",
+      "name": "Demo sofa",
+      "category": "Sofas",
+      "status": "active",
+      "price": 200,
+      "currency": "EUR",
+      "updated_at": "2026-12-11T12:00:00Z",
+      "attributes": {
+        "color": "blue",
+        "material": "cotton",
+        "unmapped_vendor_field": {
+          "codes": [
+            "A",
+            "B"
+          ]
+        }
+      }
+    },
+    {
+      "sku": "S102",
+      "name": "Demo armchair",
+      "category": "Sofas",
+      "status": "active",
+      "price": 150,
+      "currency": "EUR",
+      "updated_at": "2026-12-11T12:00:00Z",
+      "attributes": {
+        "color": null
+      }
+    },
+    {
+      "sku": "X001",
+      "name": "Demo discontinued item",
+      "category": "Decor",
+      "status": "inactive",
+      "price": 20,
+      "currency": "EUR",
+      "updated_at": "2026-12-11T12:00:00Z",
+      "attributes": {
+        "color": "white"
+      }
+    },
+    {
+      "sku": "L201",
+      "name": "Demo lamp",
+      "category": "Lighting",
+      "status": "active",
+      "price": 50,
+      "currency": "EUR",
+      "updated_at": "2026-12-11T12:00:00Z",
+      "attributes": {
+        "color": "black",
+        "images": "front.jpg"
+      }
+    }
+  ]
+}

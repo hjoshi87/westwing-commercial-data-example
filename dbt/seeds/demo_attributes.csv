@@ -1,0 +1,15 @@
+report_date,sku,country,attribute_name,attribute_value,_loaded_at
+2026-12-12,S101,DE,color,blue,2026-12-12 01:10:00
+2026-12-12,S101,DE,material,cotton,2026-12-12 01:10:00
+2026-12-12,S102,DE,color,,2026-12-12 01:10:00
+2026-12-12,L201,DE,color,black,2026-12-12 01:10:00
+2026-12-12,L201,DE,images,front.jpg,2026-12-12 01:10:00
+2026-12-12,S101,FR,color,bleu,2026-12-12 01:10:00
+2026-12-12,L201,FR,color,noir,2026-12-12 01:10:00
+2026-12-12,L201,FR,images,front.jpg,2026-12-12 01:10:00
+2026-12-13,S101,DE,material,cotton,2026-12-13 01:10:00
+2026-12-13,L201,DE,color,black,2026-12-13 01:10:00
+2026-12-13,L201,DE,images,front.jpg,2026-12-13 01:10:00
+2026-12-13,S101,FR,material,cotton,2026-12-13 01:10:00
+2026-12-13,L201,FR,color,noir,2026-12-13 01:10:00
+2026-12-13,L201,FR,images,front.jpg,2026-12-13 01:10:00

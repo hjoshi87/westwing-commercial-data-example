@@ -1,0 +1,15 @@
+.venv/
+.local/
+output/
+target/
+logs/
+dbt_packages/
+profiles.yml
+.user.yml
+__pycache__/
+*.py[cod]
+.env
+.env.*
+credentials*
+*.key
+*.pem

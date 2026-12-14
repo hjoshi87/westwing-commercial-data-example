@@ -1,0 +1,91 @@
+version: 2
+seeds:
+  - name: demo_market_days
+    description: 'Synthetic market/day contract: currency plus explicit delivery coverage, not inferred freshness.'
+    data_tests:
+      - unique_grain:
+          arguments: {columns: [report_date, country]}
+  - name: demo_order_events
+    description: 'Existing order-domain interface fixture, not ingestion. Immutable versions include cancellations/deletes.'
+    data_tests:
+      - unique_grain:
+          arguments: {columns: ['trim(order_line_id)', source_version]}
+  - name: demo_assortment
+    data_tests:
+      - no_overlaps:
+          arguments: {keys: [sku, country]}
+  - name: demo_required_attributes
+    data_tests:
+      - no_overlaps:
+          arguments: {keys: [category, country, attribute_name]}
+  - name: demo_warehouses
+    columns:
+      - {name: warehouse, data_tests: [unique, not_null]}
+      - name: allocation_status
+        data_tests:
+          - accepted_values:
+              arguments: {values: [exclusive, shared, unassigned]}
+models:
+  - name: stg_pim_products
+    description: 'SKU/effective interval; selected captured category/name/status history, not all-attribute SCD2.'
+    data_tests:
+      - no_overlaps:
+          arguments: {keys: [sku]}
+  - name: stg_pim_attributes
+    description: 'SKU/country/report_date/attribute_name; blank becomes null. Observed content only.'
+    data_tests:
+      - unique_grain:
+          arguments: {columns: [sku, country, report_date, attribute_name]}
+  - name: stg_orders_lines
+    description: 'Stable order_line_id latest source version. Normalize before resolving versions; order_ts is not a change timestamp.'
+    columns:
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments: {values: [completed, cancelled]}
+  - name: stg_stock_snapshots
+    description: 'SKU/warehouse/report_date closing balance. Existing stock-domain adapter, not ingestion.'
+    data_tests:
+      - unique_grain:
+          arguments: {columns: [sku, warehouse, report_date]}
+    columns:
+      - name: warehouse
+        data_tests:
+          - relationships:
+              arguments: {to: "ref('demo_warehouses')", field: warehouse}
+  - name: int_product_market_daily
+    description: 'SKU/country/day category valid at report_date. Separate active assortment from historical fact classification; unknowns flagged.'
+    data_tests:
+      - unique_grain:
+          arguments: {columns: [sku, country, report_date]}
+  - name: int_content_completeness
+    description: 'Eligible SKU/country/day. Count filled versus required; absent rows and null/blank are missing. Undefined rules yield null ratio.'
+    data_tests:
+      - unique_grain:
+          arguments: {columns: [sku, country, report_date]}
+  - name: dim_product
+    description: 'Global SKU, last observed label including deleted products; explicit unknown members. Historical category comes from daily mapping, not this dimension.'
+    config:
+      contract: {enforced: true}
+    columns:
+      - {name: sku, data_type: varchar, data_tests: [unique, not_null]}
+      - {name: name, data_type: varchar}
+      - {name: is_unknown_product, data_type: boolean}
+  - name: fct_sales
+    description: 'Stable order_line_id; completed nondeleted quantity times unit net price. Keep zero-contribution tombstones and versions. No returns/FX/COGS.'
+    columns:
+      - {name: order_line_id, data_tests: [unique, not_null]}
+      - name: sku
+        data_tests:
+          - relationships:
+              arguments: {to: "ref('dim_product')", field: sku}
+  - name: pub_shared_stock_daily
+    description: 'SKU/warehouse/day shared or unassigned closing stock, explicitly excluded from country totals.'
+    data_tests:
+      - unique_grain:
+          arguments: {columns: [sku, warehouse, report_date]}
+  - name: pub_product_performance_daily
+    description: 'Date/category/country. Independent sales, market stock and content aggregates joined on all keys. Zero sales only with delivery coverage; stock/content may remain unknown.'
+    data_tests:
+      - unique_grain:
+          arguments: {columns: [report_date, category, country]}

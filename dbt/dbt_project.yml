@@ -1,0 +1,24 @@
+name: westwing_example
+version: '1.0.0'
+config-version: 2
+profile: westwing_example
+model-paths: [models]
+seed-paths: [seeds]
+test-paths: [tests]
+vars: {demo_batch: 1}
+models:
+  westwing_example:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    publish:
+      +materialized: table
+      +meta:
+        owner: Commercial proposed; confirm existing domain owners
+        sla: Daily delivery cutoff to agree
+        classification: Internal synthetic example
+        versioning: v1 example; coordinate breaking changes
+seeds:
+  westwing_example:
+    +quote_columns: false

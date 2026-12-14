@@ -1,0 +1,8 @@
+westwing_example:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: .local/example.duckdb
+      schema: demo
+      threads: 1

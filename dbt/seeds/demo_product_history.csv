@@ -1,0 +1,7 @@
+sku,name,category,status,valid_from,valid_to,updated_at,_loaded_at
+S101,Demo sofa,Sofas,active,2026-12-12,2026-12-14,2026-12-11 12:00:00,2026-12-12 01:10:00
+S102,Demo armchair,Sofas,active,2026-12-12,2026-12-13,2026-12-11 12:00:00,2026-12-12 01:10:00
+S102,Demo armchair,Chairs,inactive,2026-12-13,2026-12-14,2026-12-13 00:00:00,2026-12-13 01:10:00
+L201,Demo lamp,Lighting,active,2026-12-12,2026-12-14,2026-12-11 12:00:00,2026-12-12 01:10:00
+X001,Demo discontinued item,Decor,inactive,2026-12-12,2026-12-13,2026-12-11 12:00:00,2026-12-12 01:10:00
+N301,Demo new item,Decor,active,2026-12-13,2026-12-14,2026-12-13 00:00:00,2026-12-13 01:10:00
